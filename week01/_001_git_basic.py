@@ -1,3 +1,11 @@
+'''
+    任务：
+        1、定义列表，自己输入数据
+        2、统计总数和成功数量
+        3、计算成功率
+'''
+
+
 import numpy as np
 
 
@@ -19,6 +27,7 @@ def main():
             count += 1
     rate = count / len(records)
     print(f"Success rate: {rate:.1%}")
+
 
 if __name__ == "__main__":
     main()
