@@ -14,19 +14,21 @@
 
 - /             文件系统起点
 - /home/xu      个人文件
-- /user/bin     系统提供的常用命令
+- /usr/bin      系统提供的常用命令
 - /etc          系统和软件配置
 - /var          日至、缓存等变量数据
 
 ## 常见命令
 
-- sudo apt update & sudo apt upgrade -y       更新软件
+- sudo apt update && sudo apt upgrade -y      更新软件
 - sudo apt install                            安装
 - wget -c                                     下载，断开可继续
 - source ~/.bashrc                            刷新环境
+
 - conda activate / deactivate                 激活/关闭虚拟环境
 - conda env list                              展示所有虚拟环境
 - conda install                               安装
+
 - git init                                    初始化
 - git branch/switch                           创建/切换分支
 - git status/diff                             查看当前状态/修改
@@ -69,21 +71,23 @@ print(len(records), f"{rate:.1%}")
 # 记录002
 ## csv文件说明
 
-存放使用逗号个开，所以导致读取的时候也需要这样，所以读出来的都是字符串，需要转化
+CSV 保存文本字段，csv.reader 默认返回字符串
 
 ## 读取方式
 
 - Python标准库可以读取
-with open(路径) as 对象:
-    遍历
+    with open(路径) as 对象:
+        遍历
 
 - numpy,pandas都可读取
-np.loadtxt(路径，分割符号，跳过行等等...)
-同时统计数量是用.shape()更加方便
+    np.loadtxt(路径，分割符号，跳过行等等...)
+    同时统计数量是用.shape更加方便
+
+在一次文件读取时，如果不主动调整指向，读取是不会自己回到开头的，这个在统计数量的时候需要注意
 
 ## 格式书写
 
-printf(f"文字描述{打印数据}")
+print(f"文字描述{打印数据}")
 
 
 
@@ -97,6 +101,47 @@ printf(f"文字描述{打印数据}")
 - 制作第一张调试卡。
 
 完成标准是在不询问 AI 的情况下定位一次 `FileNotFoundError`。
+
+
+# 记录003
+## 路径
+
+- /                根目录
+- home             用户目录
+- xu(这里是我)      个人用户目录
+
+- 相对路径：从当前工作目录开始，并且包括当前目录开始
+- 绝对路径：从根目录开始到最终的具体文件：/home/用户/文件路径
+
+## 路径报错
+
+FileNotFoundError: [Errno 2] No such file or directory: 'week/results.csv'
+可以通过 try except 错误类型 来获取 FileNotFoundError 的具体报错内容
+
+## from pathlib import Path
+
+- path = Path()     创建对象
+- path.exists()     路径存在性
+- path.parent       当前所在目录
+- path.name         当前指向的具体文件
+
+## 调试卡
+
+日期：2026-12-02
+任务：读取 results.csv。
+情况：粘贴完整报错。
+初步诊断：为什么可能找不到文件？
+检查：
+    1. 查看程序当前工作目录。
+    2. 查看代码中填写的路径。
+    3. 检查这个路径指向的文件是否存在。
+实际原因：根据检查结果填写。
+如何修改：使用正确路径。
+复核：重新运行，检查是否正确读出了 CSV 内容。
+
+
+
+
 
 #### 周四
 
