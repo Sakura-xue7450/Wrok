@@ -25,6 +25,9 @@ def load_results(path):
     with open (path, "r", encoding="utf-8") as csvfile:
         reader = csv.reader(csvfile)    # 创建 CSV 阅读器对象
         header = next(reader, None)     # 读取表头并且指向下一行，没有则返回 None
+        if reader is None:              # 只有表头的情况
+            print(f"文件 {path} 为空")
+            return records              # 如果文件为空，返回空列表
         for row in reader:
             records.append(row)         # 将每一行记录添加到列表中
     for col in header:

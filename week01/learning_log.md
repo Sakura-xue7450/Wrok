@@ -130,8 +130,8 @@ FileNotFoundError: [Errno 2] No such file or directory: 'week/results.csv'
 
 日期：2026-12-02
 任务：读取 results.csv。
-情况：出现报错。
-初步诊断：为什么可能找不到文件？
+情况：出现报错 FileNotFoundError。
+初步诊断：路径错误。
 检查：
     1. 查看程序当前工作目录。
     2. 查看代码中填写的路径。
@@ -158,6 +158,7 @@ FileNotFoundError: [Errno 2] No such file or directory: 'week/results.csv'
 ##  细节
 
 保存到列表时注意表头是否需要保存到列表，计数时要考虑表头的影响
+文件还需要考虑只有一个表头的情况
 
 
 
@@ -172,7 +173,10 @@ FileNotFoundError: [Errno 2] No such file or directory: 'week/results.csv'
 完成标准是能展示一处代码修改前后的差异，并完成一次断点调试。
 
 
+# 记录005
+# 基本命令见周一
 
+- git diff 
 
 
 
