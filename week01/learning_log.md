@@ -124,18 +124,19 @@ FileNotFoundError: [Errno 2] No such file or directory: 'week/results.csv'
 - path.exists()     路径存在性
 - path.parent       当前所在目录
 - path.name         当前指向的具体文件
+- read = next(reader, none)     读取一行并指向向下一行
 
 ## 调试卡
 
 日期：2026-12-02
 任务：读取 results.csv。
-情况：粘贴完整报错。
+情况：出现报错。
 初步诊断：为什么可能找不到文件？
 检查：
     1. 查看程序当前工作目录。
     2. 查看代码中填写的路径。
     3. 检查这个路径指向的文件是否存在。
-实际原因：根据检查结果填写。
+实际原因：路径错误。
 如何修改：使用正确路径。
 复核：重新运行，检查是否正确读出了 CSV 内容。
 
@@ -152,6 +153,16 @@ FileNotFoundError: [Errno 2] No such file or directory: 'week/results.csv'
 
 完成标准是函数输入输出明确，重复运行结果一致。
 
+
+# 记录004
+##  细节
+
+保存到列表时注意表头是否需要保存到列表，计数时要考虑表头的影响
+
+
+
+
+
 #### 周五
 
 - 学习 Git 的 `status`、`add`、`commit`、`diff` 和 `log`。
@@ -159,6 +170,18 @@ FileNotFoundError: [Errno 2] No such file or directory: 'week/results.csv'
 - 在 VS Code 中设置断点，单步观察计数变量变化。
 
 完成标准是能展示一处代码修改前后的差异，并完成一次断点调试。
+
+
+
+
+
+
+
+
+
+
+
+
 
 #### 周六
 

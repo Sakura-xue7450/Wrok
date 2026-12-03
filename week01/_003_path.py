@@ -18,12 +18,12 @@ def main():
     print("错误相对路径：", Path.exists(Path(path_err)))  # 检查路径是否存在
     print("正确相对路径：", Path.exists(Path(path_suc)))
     print("绝对路径存在：", Path.exists(Path(path_abs)))
-    print("绝对路径正确：", Path(path_abs).is_absolute()) # 检查是绝对路径
+    print("绝对路径判断：", Path(path_abs).is_absolute()) # 检查是绝对路径
     print(path.name)                    # 该文件名
-    print(path.parent)                  # 该文件所在目录
+    print(path.parent)                  # 该文件所在的上一级
     print(path.cwd())                   # 当前工作目录
     try:
-        with open(path_suc, "r") as f:
+        with open(path_err, "r") as f:
             reader = csv.reader(f)
             header = next(reader)
             print(header[0], header[1], header[2])
