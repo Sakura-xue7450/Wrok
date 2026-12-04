@@ -18,20 +18,25 @@ def load_results(path):
     """
 
     records = []                # 创建空列表，用于存储读取的记录
+    header = []                 # 创建空列表，用于存储表头
     path = Path(path)
     if not path.exists():
         print(f"路径 {path} 不存在")
         return records          # 如果路径不存在，返回空列表
     with open (path, "r", encoding="utf-8") as csvfile:
         reader = csv.reader(csvfile)    # 创建 CSV 阅读器对象
-        header = next(reader, None)     # 读取表头并且指向下一行，没有则返回 None
-        if reader is None:              # 只有表头的情况
+        if reader is None:              # 如果文件为空，返回空列表
             print(f"文件 {path} 为空")
-            return records              # 如果文件为空，返回空列表
+            return records
+        header = next(reader, None)     # 读取表头并且指向下一行，没有则返回 None
         for row in reader:
             records.append(row)         # 将每一行记录添加到列表中
-    for col in header:
-        print(col, end="\t")            # 打印表头
+    if header:
+        for col in header:
+            print(col, end="\t")        # 打印表头
+    else:
+        print("表头为空")                # 只有表头没有内容的情况
+        return records
     print()
     return records
 

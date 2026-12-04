@@ -195,6 +195,16 @@ FileNotFoundError: [Errno 2] No such file or directory: 'week/results.csv'
 
 需要先打断点，然后进入调试模式
 
+## 调试卡
+
+日期：2026-12-04
+任务：读取 results.csv。
+情况：出现报错 TypeError: 'NoneType' object is not iterable。
+初步诊断：内容错误。
+检查：
+    1. 查看程序当前循环处理是否有漏洞。
+实际原因：判断分支存在漏洞，少了对空文件的处理。
+复核：重新运行，正确执行。
 
 
 
