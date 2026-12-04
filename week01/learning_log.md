@@ -52,7 +52,7 @@ records = [
 successful = [item for item in records if item["success"] == 1]
 rate = len(successful) / len(records)
 print(len(records), f"{rate:.1%}")
-解释：遍历列表，取出字段success为1的索引，统计成功的比例，保留百分比形式的一位小数
+解释：遍历列表，取出字段 success 为 1 的索引，统计成功的比例，保留百分比形式的一位小数
 
 
 
@@ -122,8 +122,9 @@ FileNotFoundError: [Errno 2] No such file or directory: 'week/results.csv'
 
 - path = Path()     创建对象
 - path.exists()     路径存在性
-- path.parent       当前所在目录
+- path.parent       当前所在目录的上一级
 - path.name         当前指向的具体文件
+- path.cwd()        当前目录
 - read = next(reader, none)     读取一行并指向向下一行
 
 ## 调试卡
@@ -174,13 +175,25 @@ FileNotFoundError: [Errno 2] No such file or directory: 'week/results.csv'
 
 
 # 记录005
-# 基本命令见周一
+## 基本概念
 
-- git diff 
+- 工作区        正在编辑的文件
+- 暂存区        准备提交的内容，使用 git add 放到暂存区
+- 本地仓库      已经装订好的内容，使用 git commit 提交
+- 远程仓库      github，使用 git push 上传
 
+## 基本命令
 
+- git status                                  主要是查看状态查看当前状态，最常用的命令
+- git add                                     当到暂存区，可以是文件，文件夹
+- git commit                                  提交到本地仓库
+- git log --online                            查看提交记录（参数是一行一条）
+- git diff --cached                           查看修改（参数是查看暂存区的修改）
+- git daff hash1 hash2                        可以查看两次提交的差异， hash 可以通过 log 查询
 
+## 调试
 
+需要先打断点，然后进入调试模式
 
 
 
@@ -195,3 +208,7 @@ FileNotFoundError: [Errno 2] No such file or directory: 'week/results.csv'
 - 填写周复盘，记录独立完成率、三个错误和三个新知识。
 
 周验收是程序能运行，结果正确，至少完成 3 次 Git 提交和 2 张调试卡。
+
+
+# 记录006
+##
