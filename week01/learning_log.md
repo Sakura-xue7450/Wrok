@@ -125,7 +125,7 @@ FileNotFoundError: [Errno 2] No such file or directory: 'week/results.csv'
 - path.parent       当前所在目录的上一级
 - path.name         当前指向的具体文件
 - path.cwd()        当前目录
-- read = next(reader, none)     读取一行并指向向下一行
+- read = next(reader, none)     读取一行并指向向下一行，当前没有内容就返回 None
 
 ## 调试卡
 
@@ -221,4 +221,6 @@ FileNotFoundError: [Errno 2] No such file or directory: 'week/results.csv'
 
 
 # 记录006
-##
+## 基本概念
+
+- None 区分根空列表之间的关系，空列表是可以遍历的，但是 None 不行
