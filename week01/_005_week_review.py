@@ -15,8 +15,8 @@ def load_results(path):
     path = Path(path)                   
 
     if not path.exists():                    # 先判断是否有路径错误
-        print(f"文件路径{path}不存在")
-        return records
+        print(f"文件路径 {path} 不存在")
+        return records, header
 
     with open(path, "r", newline="", encoding="utf-8") as f:
         reader = csv.reader(f)               # 由于下面在使用 next 是会自动判断当前行是否有数据，如果没有数据就会返回 None ，所以这里不需要判断文件是否为空
@@ -52,12 +52,14 @@ def main():
     path = "week01/results_rev.csv"
 
     records, header = load_results(path)
-    print(header)
-    for record in records:
-        print(record)
+    if records:
+        print(header)
+        for record in records:
+            print(record)
         
-    res = calculate_statistics(records)
-    print(f"总数：{res['count']}, 成功数：{res['suc']}, 成功率：{res['suc_rate']:.2%}, 平均路径长度：{res['avg_steps']:.2f}")
+    res = calculate_statistics(records)     # 有结果才打印
+    if res:
+        print(f"总数：{res['count']}, 成功数：{res['suc']}, 成功率：{res['suc_rate']:.2%}, 平均路径长度：{res['avg_steps']:.2f}")
 
 
 if __name__ == "__main__":

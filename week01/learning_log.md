@@ -225,9 +225,10 @@ FileNotFoundError: [Errno 2] No such file or directory: 'week/results.csv'
 
 - None 区分根空列表之间的关系，空列表是可以遍历的，但是 None 不行
 - next 方法可以判断当前文件是否有数据，可以用返回 None 的方法判断文件是否为空了，所以不用单独判断 reader
-- return 返回的内容可以多个、多种类型的都可以
+- return 返回的内容可以多个、多种类型的都可以，同时也要注意，多次返回时都需要返回
 
 ## 复盘
 
 独立完成率 90%
 经常会犯数据类型没有转换就读取、使用的情况
+总是忘记空文件的情况
