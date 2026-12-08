@@ -8,7 +8,6 @@
 
 from pathlib import Path
 import csv
-from struct import pack
 
 
 def load_data(path):
@@ -34,7 +33,7 @@ def calculate_points(data):
         return
     
     points = {}
-    p_sum, p_avg, p_max, p_min = 0, 0, float('-inf'), float('inf')
+    p_sum, p_max, p_min = 0, float('-inf'), float('inf')
     for row in data:
         p_sum += float(row[2])
         p_max = p_max if p_max > float(row[2]) else float(row[2])
@@ -54,7 +53,7 @@ def result_print(points):
 def main():
     path = "week02/calculate_data.csv"
     
-    header, data = load_data(path)
+    header, data = load_data(path)  # header 用于打印表头
     if not data:                    # 没有数据就直接结束，后面就别执行了，当然后面还可以把路径错误的单独处理
         return
     points = calculate_points(data)

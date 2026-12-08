@@ -1,5 +1,8 @@
-# 忽略code文件
+# code 原始文件
 .vscode/
 
 # python临时文件
 __pycache__/
+
+# 输出文件
+output/

@@ -18,8 +18,7 @@
 任务：输出结果。
 情况：出现报错 TypeError: 'set' object is not subscriptable。
 初步诊断：数据类型错误。
-检查：
-    1. 查看那里数据结构可能错。
+检查：查看那里数据结构可能错。
 实际原因：字典的映射关系搞错了，需要用冒号。
 复核：重新运行，正确执行。
 
@@ -33,12 +32,39 @@
 - 使用 `python analyze.py results.csv` 运行程序。
 - 增加 `--output` 参数，把统计结果写入 JSON。
 
+
 # 记录008
-##
+## import argparse
 
+- add_argument                          参数
+    1、前面加 - ：首先他们都只是标识，表示简略的标识，运行是要写这个参数的描述，但具体要不要取决于 required
+    2、前面加 -- ：详细的标识，运行是要写这个参数的描述，但具体要不要取决于 required
+    3、前面不加：运行是可以不写该参数，但是 required 不能为真
+- parser = argparse.ArgumentParser()    创建参数对象
+- parser.add_argument()                 申明参数
+- args = parser.parse_args()            解析命令返回结果
+- args.参数                              访问解析的参数内容
 
+## import json
 
+- s = json.dumps(data)                  转换成字符串
+- obj = json.loads(s)                   字符串转回对象
+- json.dump(obj, f)	                    写入文件
+- json.load(f)                          读取文件
 
+## 注意点
+
+写入文件时，判断路径村不存在不是很重要，可能文件本来就没有，写入也可以创建文件
+
+## 调试卡
+
+日期：2026-12-08
+任务：保存结果为 josn 文件。
+情况：出现报错 FileNotFoundError: [Errno 2] No such file or directory: 'outpu/result.json'。
+初步诊断：输出文件路径错误。
+检查：函数内部判断。
+实际原因：原本是直接在里面判断路径的，结果直接在参数阶段自己判定了。
+复核：重新运行，正确执行。
 
 
 
@@ -49,6 +75,18 @@
 - 学习异常、`try`、`except` 和错误信息。
 - 处理文件不存在、CSV 为空、缺少 `success` 列三种情况。
 - 每种情况制作一张调试卡。
+
+
+
+
+
+
+
+
+
+
+
+
 
 #### 周四
 
