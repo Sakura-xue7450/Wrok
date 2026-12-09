@@ -57,9 +57,9 @@ def save_json(output_path, points):
 
     if not points:                          # 数据要确保存在
         return
-    # if not path.parent.exists:            # 不需要判断路径存在性，输入参数会检测
-    #     print(f"输出目录{path}不存在")
-    #     return
+    if not path.parent.exists():            # 输出目录检测，注意这里是方法，需要加()
+        print(f"输出目录{path}不存在")
+        return
 
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(points, f, ensure_ascii=False, indent=2)      # ensure_ascii 中文处理 indent 按行缩进
@@ -71,7 +71,7 @@ def main():
     parser.add_argument(
         "input", 
         help="文件输入路径", 
-        # required=True,                    # 不使用 - 或 -- 时就直接写参数即可，所以这个就不必要了
+        # required=True,                    # 不使用 - 或 -- 时就直接写参数即可，因为这就表示占位置了，所以就默认为 True
         type=str
     )
 
