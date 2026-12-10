@@ -40,7 +40,7 @@ def calculate_points(header, data):
                 break
         if points_index < 0:                    # 文件没有统计列的情况，这里不用断言，列可以不存在
             print("数据统计列不存在")
-        return points
+            return points
     except TypeError as e:                      # 文件为空的情况
         print(f"文件为空：{e}")
 
@@ -97,6 +97,12 @@ def main():
     output_path = args.output               # 得到保存数据的路径
     save_json(output_path, points)          # 保存json
 
+    result = calculate_points(              # 测试函数功能是否符合预期
+        ["id", "name", "points"],
+        [["1", "a", "10"], ["2", "b", "20"]],
+    )
+    assert result["points_sum"] == 30
+    assert result["points_avg"] == 15
 
 if __name__ == "__main__":
     main()
