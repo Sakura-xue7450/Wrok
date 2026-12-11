@@ -9,7 +9,6 @@
 import json
 from pathlib import Path
 import argparse
-from xmlrpc.client import FastMarshaller
 
 
 def load_json(path):
@@ -24,7 +23,7 @@ def load_json(path):
     except json.JSONDecodeError as e:
         print(f"JSON 格式错误：{e}")
         
-    return data
+    return data                     # 这里无法区分最终的文件是空文件还是路径错误的情况，先记录下来
 
 
 def main():

@@ -147,7 +147,7 @@ AssertionError: 没有数据！这种错误就是断言呈现出来的错误
 - git checkout feature                  # 切换到 feature 分支
 - git switch feature                    # 切换到 feature 分支(常用)
 - git switch -c feature                 # 创建并切换分支
-- git merge feature                     # feature 分支合并到当前分支
+- git merge feature -m "合并说明"        # feature 分支合并到当前分支
 - git branch -d(-D) feature             # 删除已合并的分支，未合并会拒绝(强制删除)
 - git push -u origin feature            # 首次推送，建立跟踪关系，origin 远程仓库默认名字
 
@@ -165,6 +165,7 @@ AssertionError: 没有数据！这种错误就是断言呈现出来的错误
 切换分支前最好保持工作干净，否则可能导致错误
 在使用是注意函数的参数别漏了
 不要随意添加提交所有文件 add . 容易提交别的分支的文件
+最后的输出部分，无法判断输出的空文件还是文件错误等类型，因为最后都会返回空，先记录下来当前缺陷
 
 
 
