@@ -8,9 +8,9 @@
 # 记录007
 ## 注意点
 
-- 字典之间的映射关系是用“：”表示的，别写成“，”了
-- 访问时注意变量名称对应
-- 数据类型别老是忘记转换
+字典之间的映射关系是用“：”表示的，别写成“，”了
+访问时注意变量名称对应
+数据类型别老是忘记转换
 
 ## 调试卡
 
@@ -48,10 +48,10 @@
 
 ## import json
 
-- s = json.dumps(data)                  转换成字符串
-- obj = json.loads(s)                   字符串转回对象
-- json.dump(obj, f)	                    写入文件
-- json.load(f)                          读取文件
+- s = json.dumps(data)                  把 json 对象转换成字符串 s
+- obj = json.loads(s)                   把字符串转 s 回 json 对象
+- json.dump(obj, f)	                    把数据 obj 写入文件 f
+- data = json.load(f)                   读取文件 f 返回给 data
 
 ## 注意点
 
@@ -138,16 +138,33 @@ AssertionError: 没有数据！这种错误就是断言呈现出来的错误
 
 
 # 记录011
+## 常用命令
+
+- git branch                            # 查看本地分支，* 表示当前分支
+- git branch -a                         # 包括远程分支
+- git branch -v                         # 带最后一次提交信息
+- git branch feature                    # 创建分支(只创建，不切换)
+- git checkout feature                  # 切换到 feature 分支
+- git switch feature                    # 切换到 feature 分支(常用)
+- git switch -c feature                 # 创建并切换分支
+- git merge feature                     # feature 分支合并到当前分支
+- git branch -d(-D) feature             # 删除已合并的分支，未合并会拒绝(强制删除)
+- git push -u origin feature            # 首次推送，建立跟踪关系，origin 远程仓库默认名字
+
+## import json
+
+- s = json.dumps(data)                  把 json 对象转换成字符串 s
+- obj = json.loads(s)                   把字符串转 s 回 json 对象
+- json.dump(obj, f)	                    把数据 obj 写入文件 f
+- data = json.load(f)                   读取文件 f 返回给 data
+
 ## 注意点
 
-
-
-
-
-
-
-
-
+在分支上的添加提交等操作只针对于该分支
+想要合并到哪个分支需要先切换到该分支再合并
+切换分支前最好保持工作干净，否则可能导致错误
+在使用是注意函数的参数别漏了
+不要随意添加提交所有文件 add . 容易提交别的分支的文件
 
 
 
@@ -160,3 +177,7 @@ AssertionError: 没有数据！这种错误就是断言呈现出来的错误
 - 写一页 README，包含安装、运行、输入格式和输出示例。
 
 周验收是命令行工具可以处理三类错误，至少有 4 个测试和 3 张调试卡。
+
+
+# 记录011
+## 
