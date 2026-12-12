@@ -181,4 +181,26 @@ AssertionError: 没有数据！这种错误就是断言呈现出来的错误
 
 
 # 记录011
-## 
+## 注意点
+
+parse_args() 是函数，注意括号
+读取文件权限参数别忘了
+三目运算不能赋值多个注意
+保存为 json 文件的最基本是保存内容，别最基本的都忘了
+
+# 常记代码
+
+- reader = csv.reader(f)                # 文件读取迭代器    
+- header = next(reader, None)           # 表头读取
+- with open(path, 'w', encoding='utf-8') as f:          # 文件读写参数别忘了
+- json.dump(records, f, ensure_ascii=False, indent=2)   # 保存内容的参数别忘了
+
+## 调试卡
+
+日期：2026-12-12
+任务：保存为 json 文件。
+情况：报错：TypeError: Object of type PosixPath is not JSON serializable。
+初步诊断：代码没记清除，参数写错了。
+检查：保存函数。
+实际原因：把文件参数写成路径了。
+复核：正确执行。
