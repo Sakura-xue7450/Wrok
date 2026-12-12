@@ -96,8 +96,10 @@ def save_json(path, records):
     try:
         with open(path, 'w', encoding='utf-8') as f:
             json.dump(records, f, ensure_ascii=False, indent=2)     # ensure_ascii False才是处理中文
+        return True
     except FileNotFoundError as e:
         print("文件不存在：", e)
+        return False
 
 
 def print_json(path):
@@ -107,6 +109,8 @@ def print_json(path):
         with open(path, 'r', encoding='utf-8') as f:
             data = json.load(f)
             print(data)
+    except FileNotFoundError as e:
+        print("文件不存在：", e)
     except json.JSONDecodeError as e:
         print("JSON 格式错误：", e)
 
@@ -122,12 +126,15 @@ def main():
 
     # 文件数据处理，找到本周饭局的平均分和最高分番剧
     records = data_calculate(head, data)
+    if not records:                         # 没有数据直接返回
+        return
 
     #保存为 json 文件
-    save_json(json_path, records)
+    saved = save_json(json_path, records)
 
     # 打印 json 文件里的内容
-    print_json(json_path)
+    if saved:
+        print_json(json_path)
 
 
 if __name__ == "__main__":
