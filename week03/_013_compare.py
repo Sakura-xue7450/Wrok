@@ -24,10 +24,10 @@ def path_read():
 
 def data_load(args):
     path = Path(args.i)
-    data= []
+    data = np.array(())
 
     try:
-        data = np.loadtxt(path, delimiter=',', skiprows=1)
+        data = np.loadtxt(path, delimiter=',', skiprows=1, ndmin=2) # 注意这里 ndim 参数很关键
         return data
     except FileNotFoundError as e:
         print("文件或路径错误：", e)
