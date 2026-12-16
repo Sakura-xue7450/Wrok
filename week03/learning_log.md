@@ -116,18 +116,53 @@ a.argmax()                              # 最大值的位置索引
 
 
 # 记录014
+## 基本概念
+
+OpenCV 在 Python 里就是 cv2，核心操作围绕 “图像 = NumPy 数组” 展开
+
+## import cv2
+### 常用命令
+
+- img = cv.imread(图片路径)               # 读取，默认通道色彩顺序是 BGR              
+- cv.imshow(窗口，图片)                   # 显示
+- cv.waitKey(0)                         # 一直等待，没有这个窗口可能只会闪烁以下
+- cv.destoryAllWindows                  # 关闭窗口
+- cv.resize(图片， 参数)                  # 图片尺寸处理
+- cv.rectangle()                        # 图片，左上角，右下角，颜色，线宽
+- cv.imwrite(名称，图片)                  # 保存
+
+### flag
+
+- cv.IMREAD_COLOR                       # 默认 BGR 三通的
+- cv.IMREAD_GRAYSCALE                   # 默认灰度单通道
+- cv.IMREAD_UNCHANGED                   # 保留透明通道
+
+- img_rgb = cv.cvtColor(img, cv.COLOR_BGR2RGB)      # 通道转换
+
+### 属性
+
+img.shape                               # 高, 宽, (通道数)
+img.dtype                               # 通常是 uint8
+img.size                                # 像素总数
+
 ## 注意点
 
+显示图片的参数一定要写
+图片尤其要注意通道书这个问题，因为图片保存的本质还是 numpy 数组，数组索引很容易出现维度问题
+opencv 提供的函数通道顺序有可能和 numpy 的顺序不一致，这一点很容易搞混需要注意，包括图片本身直接访问像素也是先行的
+保存的时候注意类型转换
+要使用路径的函数，需要先转换成路径啊，不要用字符串去访问函数
 
+## 调试卡
 
-
-
-
-
-
-
-
-
+日期：2026-12-16
+任务：保存图片。
+情况：出现报错 AttributeError: 'NoneType' object has no attribute 'parent'。
+初步诊断：路径参数搞错了。
+检查：save_path 参数。
+实际原因：没有把 path 参数转化成路径的数据结构直接调用 parent。
+如何修改：转化后再使用。
+复核：重新运行，成功解决。
 
 
 
@@ -138,6 +173,21 @@ a.argmax()                              # 最大值的位置索引
 - 故意制造维度不匹配、错误索引和错误类型三种问题。
 - 先打印形状和类型，再逐个修复。
 - 制作三张调试卡。
+
+
+## 记录015
+
+
+
+
+
+
+
+
+
+
+
+
 
 #### 周五
 

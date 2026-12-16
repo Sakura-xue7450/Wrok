@@ -6,3 +6,6 @@ __pycache__/
 
 # 输出文件
 output/
+
+# 图片一般不保存
+image/
