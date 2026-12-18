@@ -214,16 +214,37 @@ opencv 提供的函数通道顺序有可能和 numpy 的顺序不一致
 
 
 # 记录016
+## 基本概念
 
+所谓 conda ，就是帷幕不同项目创建的隔离的 python 运行空间
 
+## conda
+### 基本操作
 
+- conda create --name robot python=3.11   # 创建名为 robot 的 conda 虚拟环境
+- conda env list                          # 查看环境
+- conda remove --name robot --all         # 删除环境
+- conda activate robot                    # 打开 robot 环境
+- conda deactivate                        # 退出环境
 
+### 包操作
 
+- conda install                           # 安装包
+- conda list                              # 查看包
+- conda remove numpy                      # 卸载包
+- conda update numpy                      # 更新包
 
+### 导出与复现环境
 
+- conda env export --from-history > 路径文件名      # 导出，--from 参数不包含自动依赖
+- conda env create --file environment.yml # 根据文件重建
 
+## 注意点
 
-
+当前环境已经时 conda 文件
+默认导出会有一些相关平台的包，可能会导致在其他环境上安装失败，所以通常 --from-history 参数更安全
+conda 导出的包包含 pip 安装的，重建时会用 pip 安装
+有些包即使导出来了，也不一定能直接复现，有时还是需要手动安装的
 
 
 
@@ -237,4 +258,7 @@ opencv 提供的函数通道顺序有可能和 numpy 的顺序不一致
 
 周验收是能独立解释数组和图像形状，并定位三类形状或类型错误。
 
+
+# 记录017
+## 注意点
 

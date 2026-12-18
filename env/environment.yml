@@ -1,0 +1,9 @@
+name: robot
+channels:
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - opencv
+prefix: /home/xu/miniconda3/envs/robot
