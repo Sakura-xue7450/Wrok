@@ -7,7 +7,7 @@
 
 bash
 '''
-    conda env create --file environment.yml
+    conda env create --file env/environment.yml
     conda activate robot
 '''
 

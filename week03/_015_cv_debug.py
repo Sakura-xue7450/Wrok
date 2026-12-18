@@ -24,7 +24,7 @@ def main():
     good_img = img.reshape(img.shape[0] // 2, -1, 3)
 
     # 错误索引，这张图片的通道只有三个，取第四个就会报错
-    # bad_channel = img[:, :, 4]
+    # bad_channel = img[:, :, 3]
     good_channel = img[:, :, 1]
     print(good_channel[0, 0])
 

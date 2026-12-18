@@ -66,12 +66,13 @@ def img_save(img, args):
     # crop = img[100:300, 200:400].copy() 
 
     # 画框，图片，左上角，右下角，颜色，线宽
-    cv.rectangle(img, (50, 50), (300, 200), (0, 255, 0), 3)
+    img_draw = cv.rectangle(img, (50, 50), (300, 200), (0, 255, 0), 3)
 
     # 路径需要转化成字符串
     cv.imwrite(str(out_dir / 'img_gray.jpg'), img_gray)
     cv.imwrite(str(out_dir / 'img_small.jpg'), img_small)
     cv.imwrite(str(out_dir / 'img_smaller.jpg'), img_smaller)
+    cv.imwrite(str(out_dir / 'img_draw.jpg'), img_draw)
 
     cv.imshow('image', img)          
     cv.waitKey(0)           
