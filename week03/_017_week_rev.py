@@ -27,7 +27,6 @@ def path_get():
 
 def data_load_save(args):
     img_dir = Path(args.i)
-    saved_path = Path(args.o)
     # 有数据处理成功才算成功
     data = []
 
@@ -62,8 +61,12 @@ def data_load_save(args):
             print(f"处理图片{img_path.name}出错：{e}")
             continue
 
-    if saved_path:
-        out_dir = saved_path
+    # 没有数据后面都不用保存了
+    if not data:
+        return False
+    
+    if args.o:
+        out_dir = Path(args.o)
     else:
         out_dir = img_dir
 
