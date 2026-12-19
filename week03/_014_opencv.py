@@ -41,7 +41,6 @@ def img_save(img, args):
     assert img is not None, "图片读取错误"
     assert args, "路径参数错误"
 
-    save_path = args.o
     # 如果没有写路径参数就直接用输入的路径
     if args.o:                       
         out_dir = Path(args.o).parent
