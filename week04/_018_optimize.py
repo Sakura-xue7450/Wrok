@@ -115,7 +115,12 @@ def data_calculate(head, data):
     
     try: 
         for row in data:
-            # 先计算出总的步长
+            # 数据确实直接返回
+            if len(row) != len(head):
+                print(f"这一行应该有 {len(head)} 列，实际有 {len(row)} 列：{row}")
+                return None
+
+            # 计算出总的步长
             suc_sum += float(row[suc_index])
             step_sum += float(row[step_index])
             SPLs.append(float(row[suc_index]) * (float(row[short_index]) / max(float(row[short_index]), float(row[step_index]))))
@@ -172,12 +177,14 @@ def main():
     # 读取文件,注意路径判断
     head, data = load_data(args)
 
+    if head is None:
+        return
     # 文件数据处理，计算 SR 和 SPL
     records = data_calculate(head, data)
+    
     # 没有数据直接返回
     if not records:                        
         return
-
     #保存为 json 文件
     save_path = save_json(args, records)
 
