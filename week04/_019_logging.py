@@ -90,11 +90,11 @@ def load_data(args):
             logger.warning("文件没有数据")
             return [], []
         
-        logger.info("数据加载成功")
+        logger.info("读取到 %d 条记录", len(data))
         return head, data  
                  
     except FileNotFoundError as e:
-        logger.error(f"路径{path}错误：", e)
+        logger.error(f"路径{path}错误：%s", e)
         # 这里直接返回 None 即可，和空区别开来
         return None, None
 
@@ -178,7 +178,7 @@ def save_json(args, records):
         with open(save_path, 'w', encoding='utf-8') as f:
             # ensure_ascii 处理中文
             json.dump(records, f, ensure_ascii=False, indent=2)     
-        logger.info("数据保存成功")
+        logger.info("结果已保存到：%s", save_path)
         return save_path
     except FileNotFoundError as e:
         logger.exception("文件不存在：%s", e)
