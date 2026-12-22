@@ -39,7 +39,38 @@ csv 文件中不要出现不必要的空格，可能会影响输入输出和数�
 
 
 # 记录019
+## 常用命令
+
+- git remote                               # 列出远程名
+- git remote -v                            # 列出远程名和对应 URL
+- git remote add origin ...                # 连接远程仓库
+- git push -u origin main                  # 推送到远程仓库
+
+## import logging
+### 基本概念
+
+logging 是 python 标准库的日志模块，相比与直接 print， logging 可以实现分级别输出调试信息
+
+### 五个级别日志
+
+- logging.debug("调试细节")                 # 10
+- logging.info("正常信息")                  # 20
+- logging.warning("警告")                  # 30
+- logging.error("错误")                    # 40
+- logging.critical("严重错误")              # 50
+
+- logging.expection("异常日志")             # 注意这个如果要写内容要加占位符
+- logger = logging.getLogger(__name__)     # name 可以用来看出时那个模块输出的日至
+- logging.basicConfig()                    # 基本配置，下面是该函数常用参数
+    level=logging.DEBUG                    # 级别过滤，只输出该级别及以上级别的日志
+    format="%(asctime)s %(name)s %(levelname)s %(message)s"    # 输出格式：时间、级别、名称、内容
+    datefmt="%Y-%m-%d %H:%M:%S"            # 日期，年月日时分秒
+    filename="app.log"                     # 写到文件(不写则输出到终端)
+    filemode="a",                          # 追加(默认)，"w" 是覆盖
+
 ## 注意点
+
+区别于一般的 print 注意要输出具体内容要加占位符
 
 
 
