@@ -63,27 +63,14 @@ logging 是 python 标准库的日志模块，相比与直接 print， logging �
 - logger = logging.getLogger(__name__)     # name 可以用来看出时那个模块输出的日至
 - logging.basicConfig()                    # 基本配置，下面是该函数常用参数
     level=logging.DEBUG                    # 级别过滤，只输出该级别及以上级别的日志
-    format="%(asctime)s %(name)s %(levelname)s %(message)s"    # 输出格式：时间、级别、名称、内容
+    format="%(asctime)s %(name)s %(levelname)s %(message)s"    # 输出格式：时间 级别 名称 内容
     datefmt="%Y-%m-%d %H:%M:%S"            # 日期，年月日时分秒
     filename="app.log"                     # 写到文件(不写则输出到终端)
-    filemode="a",                          # 追加(默认)，"w" 是覆盖
+    filemode="a"                           # 追加(默认)，"w" 是覆盖
 
 ## 注意点
 
 区别于一般的 print 注意要输出具体内容要加占位符
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -94,6 +81,18 @@ logging 是 python 标准库的日志模块，相比与直接 print， logging �
 - 完善 README。
 - 添加项目目标、数据格式、运行命令、指标解释、测试方法和已知限制。
 - 用全新环境按 README 重新运行。
+
+
+# 记录020
+## 常用命令
+
+- conda -V (--version)                     # 查看 conda 版本
+- lsb_version -a                           # 查看系统版本
+- rosversion -d                            # 查看 ros 版本
+
+
+
+
 
 #### 周六
 
